@@ -284,6 +284,7 @@ def test_messages_per_play_and_templates_sheet(loaded, settings):
 
 # ---------- フォーム営業 ----------
 FIX = __import__("pathlib").Path(__file__).parent / "fixtures"
+plays_msgs = lambda: __import__("sfs.plays", fromlist=["messages"]).messages()
 
 
 def _approved(settings):
@@ -311,8 +312,12 @@ def test_form_queue_message_and_gates(loaded, settings, tmp_path):
     assert by["テスト株式会社4"]["フォーム判定"] == forms.NG            # 調査時に営業お断りを確認済み
     r1 = by["テスト株式会社1"]
     assert r1["文面パターン"] in "AB" and r1["文字数"] <= settings["form_sales"]["max_chars"]
-    for must in ("法人顧問FPサービス", "月額5万円", "確定拠出年金", "1人あたり月約630円", "保険等", "以後ご連絡いたしません", "登録募集人"):
-        assert must in r1["本文"]
+    # 6要素：相手固有の事実／共感／改善提案／実績（事実のみ）／今話を聞く理由／候補日程
+    for must in ("企業型確定拠出年金を導入されていると拝見", "貴社の場合", "月額5万円", "従業員約80名の貴社なら1人あたり月約630円",
+                 "約13年", "いまご連絡しました", "のいずれかでご都合は", "保険等", "以後ご連絡しません", "登録募集人"):
+        assert must in r1["本文"], must
+    assert forms.candidate_slots(settings["form_sales"], "2026-11-27") == "12/4（金）13:00、12/8（火）10:00、12/9（水）15:00"
+    assert "年末調整" in forms.season_reason(plays_msgs()["komon"]["timing"], "2026-10-05")
     settings["form_sales"]["offer"] = "entry"                       # 無料セミナー案内に切り替えられる
     assert "継続投資教育セミナー" in forms.render_form_message(store.read(S.MASTER)[0], settings, "A")[1]
     settings["form_sales"]["offer"] = "komon"

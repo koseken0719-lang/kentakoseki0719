@@ -171,23 +171,54 @@ def render(url: str) -> str:
 
 
 # ---------- 文面 ----------
-def render_form_message(row: dict, settings: dict, variant: str) -> tuple[str, str]:
+WEEKDAYS = "月火水木金土日"
+
+
+def candidate_slots(fs: dict, on: str | None = None) -> str:
+    """候補日程を3つ。送信日の slot_lead_days 営業日後以降で、指定の曜日・時刻から近い順。"""
+    d = dt.date.fromisoformat(on or today())
+    lead = fs.get("slot_lead_days", 4)
+    while lead > 0:                                   # 営業日（土日除く）で数える
+        d += dt.timedelta(days=1)
+        lead -= d.weekday() < 5
+    pats = {WEEKDAYS.index(p["weekday"]): p["time"] for p in fs["slot_patterns"]}
+    out = []
+    while len(out) < 3:
+        if d.weekday() in pats:
+            out.append(f"{d.month}/{d.day}（{WEEKDAYS[d.weekday()]}）{pats[d.weekday()]}")
+        d += dt.timedelta(days=1)
+    return "、".join(out)
+
+
+def season_reason(timing: dict, on: str | None = None) -> str:
+    m = dt.date.fromisoformat(on or today()).month
+    return timing["winter" if m in (11, 12, 1, 2) else "spring" if m in (3, 4, 5) else "summer" if m in (6, 7, 8) else "autumn"]
+
+
+def render_form_message(row: dict, settings: dict, variant: str, on: str | None = None) -> tuple[str, str]:
     """(件名, 本文)。課題 → 改善の提案 → 根拠 → 話を聞くと分かること、の順。variant は A / B。"""
     msg, s = plays.messages(), settings["sender"]
     key = plays.select(row)[0]["key"]
     v = {"company": row["企業名"], "city": row.get("市区", ""), "me": s["name"], "my_company": s["company"],
          "concept": settings["form_sales"]["concept"]}
     if settings["form_sales"].get("offer") == "komon":
-        k, of = msg["komon"], settings["offer"]
-        hook = key if key in ("dc", "newhire", "preretire") else \
-            "kenko" if "健康経営" in str(row.get("認定・健康経営", "")) else "default"
+        k, of, fs = msg["komon"], settings["offer"], settings["form_sales"]
+        cert_text = str(row.get("認定・健康経営", ""))
+        hook = key if key in ("dc", "newhire", "preretire") else "kenko" if "健康経営優良法人" in cert_text else "default"
+        cert = "健康経営優良法人" + ("（ブライト500）" if "ブライト500" in cert_text and "ネクスト" not in cert_text
+                              else "（ネクストブライト1000）" if "ネクストブライト" in cert_text else "")
+        v.update(place=row.get("市区", ""), cert=cert)
         emp = to_int(row.get("従業員数"))
-        per = f"従業員{emp}名の貴社の場合、1人あたり月約{int(of['monthly_yen'] / emp / 10 + 0.5) * 10:,}円です。" if emp else ""
-        subject, why = k["subject"], plays._r(k["why"][hook], **v)
-        lead = k["lead_" + variant.lower()]
-        offer = plays._r(k["offer"], offer_name=of["name"], price_text=of["price_text"],
-                         custom=k["custom"].get(hook, k["custom"]["default"]), per_head=per)
-        learn, disclosure = k["learn"], k["disclosure"]
+        n = int(emp / 10 + 0.5) * 10 if emp else 0        # 概数（10名単位）で示し、1人あたりもその概数で割る
+        per = (f"従業員約{n}名の貴社なら1人あたり月約{int(of['monthly_yen'] / n / 10 + 0.5) * 10:,}円です。"
+               if n else "従業員50名なら1人あたり月1,000円です。")
+        ind = fs.get("experience", {}).get(row.get("業種", ""))
+        subject = k["subject"][hook]
+        why = plays._r(k["fact"][hook], **v) + k["lead_" + variant.lower()][hook]
+        lead = plays._r(k["proposal"], custom=k["custom"][hook], price_text=of["price_text"], per_head=per)
+        offer = plays._r(k["proof"], industry_proof=plays._r(k["industry_proof"], industry=ind) if ind else "")
+        learn = season_reason(k["timing"], on) + "\n" + plays._r(k["slots"], slots=candidate_slots(fs, on))
+        disclosure = k["disclosure"]
     else:
         f = msg["form"][key]
         subject, why = msg["plays"][key]["subject"], plays._r(f["why_you"], **v)
@@ -202,14 +233,14 @@ def render_form_message(row: dict, settings: dict, variant: str) -> tuple[str, s
         offer,
         "",
         learn,
-        "ご関心がございましたら、このメッセージへのご返信、または下記までご連絡ください。",
+        f"このメッセージへのご返信、または {s['email']} までお知らせください。",
         *([f"概要：{s['lp_url'].rstrip('/')}/"] if str(s.get("lp_url", "")).startswith("http") else []),
         "",
         disclosure,
         "",
         f"{s['company']} {s['title']} {s['name']}／{s['address']}",
-        f"TEL {s['phone']}／MAIL {s['email']}／{s['website']}",
-        f"保険募集は{s['agency']}の登録募集人として行います。",
+        *([f"TEL {s['phone']}"] if "（" not in str(s["phone"]) and s["phone"] else []),
+        f"{s['website']}／保険募集は{s['agency']}の登録募集人として行います。",
     ])
     return subject, body
 
