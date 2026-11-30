@@ -334,6 +334,26 @@ def build_queue(store: Store, settings: dict, check: bool = False, budget: Budge
     return rows + keep
 
 
+def merge_human(store: Store, values: list[list]) -> int:
+    """スプレッドシートの 13_フォーム営業キュー で人が入れた列（承認・承認者・送信状態・送信日時・証跡・備考）を取り込む。
+
+    values は見出し行つきの2次元配列（法人番号の列を含むこと）。再生成で承認や送信記録が消えないようにする。
+    """
+    head = [str(h) for h in values[0]]
+    cols = [c for c in ("承認", "承認者", "送信状態", "送信日時", "証跡", "備考") if c in head]
+    sheet = {str(v[head.index("法人番号")]): {c: (v[head.index(c)] if head.index(c) < len(v) else "") for c in cols}
+             for v in values[1:] if v and str(v[0]).strip()}
+    rows, n = store.read(S.FORMQ), 0
+    for r in rows:
+        h = sheet.get(str(r["法人番号"]))
+        if h:
+            changed = {c: v for c, v in h.items() if str(v).strip() and str(v) != str(r.get(c, ""))}
+            r.update(changed)
+            n += bool(changed)
+    store.write(S.FORMQ, rows)
+    return n
+
+
 def sendable(store: Store, settings: dict, on: str | None = None) -> tuple[list[dict], list[str]]:
     """送信してよい行と、止めた理由の一覧。"""
     reasons = []

@@ -200,11 +200,12 @@ def qualified(store: Store, settings: dict) -> list[dict]:
     return out
 
 
-def needs_site(store: Store, settings: dict) -> list[dict]:
-    """公式サイトが未特定の候補（Web検索での補完対象）。"""
-    return [{"corporate_number": q["corporate_number"], "name": q["name"], "pref": q["pref"], "city": q["city"],
-             "address": q["g"].get("address"), "industry": q["seed_industry"]}
-            for q in qualified(store, settings) if not q["homepage"] and not q["site_checked"]]
+def needs_site(store: Store, settings: dict, retry: bool = False, limit: int | None = None) -> list[dict]:
+    """公式サイトが未特定の候補（Web検索での補完対象）。retry=True で、過去に見つからなかった会社も含める。"""
+    out = [{"corporate_number": q["corporate_number"], "name": q["name"], "pref": q["pref"], "city": q["city"],
+            "address": q["g"].get("address"), "industry": q["seed_industry"]}
+           for q in qualified(store, settings) if not q["homepage"] and (retry or not q["site_checked"])]
+    return out[:limit]
 
 
 def stage3(store: Store, settings: dict, limit: int = 200, session=None, sleep: float = 1.0) -> dict:

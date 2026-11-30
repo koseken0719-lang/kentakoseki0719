@@ -410,3 +410,16 @@ def test_form_url_risk():
     assert any("https" in x for x in ok("https://example.co.jp/", "http://example.co.jp/contact"))
     assert any("数字のみ" in x for x in ok("https://example.co.jp/", "https://192.0.2.10/form"))
     assert any(".jp 以外" in x for x in ok("https://example.com/", "https://example.com/contact"))
+
+
+def test_form_merge_human_keeps_approvals(loaded, settings):
+    from sfs import forms
+    store, _ = loaded
+    forms.build_queue(store, settings)
+    corp = store.read(S.FORMQ)[0]["法人番号"]
+    n = forms.merge_human(store, [["法人番号", "企業名", "承認", "承認者", "送信状態", "送信日時", "証跡", "備考"],
+                                  [corp, "x", "済", "承認 太郎", "送信済", "2026-12-01 10:00", "", "手で送信"]])
+    assert n == 1
+    forms.build_queue(store, settings)                       # 再生成しても消えない
+    r = store.read(S.FORMQ)[0]
+    assert (r["承認"], r["承認者"], r["送信状態"], r["備考"]) == ("済", "承認 太郎", "送信済", "手で送信")

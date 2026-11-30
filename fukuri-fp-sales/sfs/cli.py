@@ -78,6 +78,7 @@ def main(argv=None) -> int:
     p.add_argument("files", nargs="*")
     p = sub.add_parser("source", help="公開リストから候補を収集（stage1: 規模判定／needs-site: サイト未特定の一覧／stage3: レコード化）")
     p.add_argument("step", choices=["stage1", "needs-site", "merge-sites", "stage3"]), p.add_argument("--target", type=int, default=200)
+    p.add_argument("--retry", action="store_true"), p.add_argument("--limit", type=int)
     sub.add_parser("score", help="全社を再スコアリングし優先営業リストを再生成")
     p = sub.add_parser("outreach-build", help="企業別の営業キット（下書き）を生成")
     p.add_argument("--top", type=int)
@@ -115,6 +116,10 @@ def main(argv=None) -> int:
     p.add_argument("--check", action="store_true")
     p = sub.add_parser("form-send", help="承認済みの行をフォームに入力（既定は試行のみ。--send で送信）")
     p.add_argument("--send", action="store_true")
+    p = sub.add_parser("form-merge", help="シートの承認・送信状態などをローカルのキューへ取り込む（--file 2次元配列JSON）")
+    p.add_argument("--file", required=True)
+    p = sub.add_parser("bundle", help="作業データ一式（data/）をzipに保存／復元（定期実行での引き継ぎ用）")
+    p.add_argument("direction", choices=["save", "load"]), p.add_argument("--file", default=str(ROOT / "output" / "sfs_data_bundle.zip"))
     sub.add_parser("form-report", help="フォーム営業の効果測定（文面パターン別・入口提案別）")
     sub.add_parser("calendar-followups", help="次回アクションをカレンダー登録（要認証）")
 
@@ -140,7 +145,7 @@ def main(argv=None) -> int:
             elif a.step == "merge-sites":
                 print(json.dumps(sourcing.merge_sites(sorted((ROOT / "data" / "seed").glob("sites_*.json"))), ensure_ascii=False))
             elif a.step == "needs-site":
-                print(json.dumps(sourcing.needs_site(store, st), ensure_ascii=False, indent=1))
+                print(json.dumps(sourcing.needs_site(store, st, a.retry, a.limit), ensure_ascii=False, indent=1))
             else:
                 print(json.dumps(sourcing.stage3(store, st, a.target), ensure_ascii=False))
         elif c == "score":
@@ -187,6 +192,24 @@ def main(argv=None) -> int:
             print(json.dumps(Counter(r["フォーム判定"] for r in q), ensure_ascii=False))
         elif c == "form-send":
             print(json.dumps(forms.send(store, st, Budget(st, store.dir), dry_run=not a.send), ensure_ascii=False, indent=1))
+        elif c == "form-merge":
+            print(f"{forms.merge_human(store, json.loads(Path(a.file).read_text(encoding='utf-8')))}社の承認・送信記録を取り込み")
+        elif c == "bundle":
+            import zipfile
+            if a.direction == "save":
+                Path(a.file).parent.mkdir(parents=True, exist_ok=True)
+                with zipfile.ZipFile(a.file, "w", zipfile.ZIP_DEFLATED) as z:
+                    for f in sorted((ROOT / "data").rglob("*")):
+                        if f.is_file():
+                            z.write(f, f.relative_to(ROOT))
+                print(a.file)
+            else:
+                with zipfile.ZipFile(a.file) as z:
+                    bad = [n for n in z.namelist() if not n.startswith("data/") or ".." in n]
+                    if bad:
+                        raise ValueError(f"想定外のファイルを含むため展開しません: {bad[:3]}")
+                    z.extractall(ROOT)
+                print("復元しました")
         elif c == "form-report":
             print(json.dumps(forms.funnel(store), ensure_ascii=False, indent=1))
         elif c == "calendar-followups":

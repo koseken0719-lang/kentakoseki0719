@@ -23,6 +23,8 @@
 3. ローカル → スプレッドシート：`python -m sfs sync push`（またはコネクタで `values export` の内容を書き込む）
 4. 実行結果は件数と未達・失敗をそのまま報告する。成功を装わない。
 
+毎週のリストアップ（月曜）の手順は `scheduled/weekly_listup.md`。作業データは Drive の `sfs_data_bundle_*.zip` で引き継ぐ（`python -m sfs bundle load/save`）。
+
 企業調査の手順とJSON形式は `data/research/BRIEF.md`（なければ `docs/調査指示書.md`）。定期実行のプロンプトは `scheduled/`。
 
 ## 開発
