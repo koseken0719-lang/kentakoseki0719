@@ -170,6 +170,37 @@ def render(url: str) -> str:
         return ""
 
 
+# ---------- 送信先URLの安全確認 ----------
+# 外部のフォーム作成サービス（公式サイトと別ドメインでも許容するもの）
+FORM_SERVICES = ("formzu.net", "form-mailer.jp", "hsforms.com", "hubspot.com", "google.com", "forms.gle", "form.run",
+                 "tayori.com", "kintoneapp.com", "satori.site", "form.k3r.jp", "smp.ne.jp", "msgs.jp", "office.com",
+                 "microsoft.com", "typeform.com", "formrun.com")
+JP_CORP_TLD = (".co.jp", ".or.jp", ".ne.jp", ".ac.jp", ".go.jp", ".gr.jp", ".ed.jp", ".lg.jp")
+
+
+def _base(host: str) -> str:
+    """登録ドメインの目安（example.co.jp / example.com）。"""
+    parts = host.lower().removeprefix("www.").split(".")
+    n = 3 if len(parts) >= 3 and "." + ".".join(parts[-2:]) in JP_CORP_TLD else 2
+    return ".".join(parts[-n:])
+
+
+def url_risk(homepage: str, form_url: str) -> list[str]:
+    """自動送信を止めるべき兆候。空なら問題なし。なりすまし・誘導先違いを機械的に弾くための最低限の確認。"""
+    flags = []
+    f, h = urlparse(str(form_url)), urlparse(str(homepage))
+    if f.scheme != "https":
+        flags.append("フォームが暗号化されていない（httpsでない）")
+    if re.fullmatch(r"[\d.]+", f.hostname or "") or "xn--" in (f.hostname or ""):
+        flags.append("ドメインが数字のみ／国際化ドメイン（なりすましの確認が必要）")
+    if f.hostname and h.hostname and _base(f.hostname) != _base(h.hostname) \
+            and not any((f.hostname or "").endswith(x) for x in FORM_SERVICES):
+        flags.append(f"フォームが公式サイトと別ドメイン（{f.hostname}）")
+    if h.hostname and not h.hostname.lower().endswith(JP_CORP_TLD + (".jp",)):
+        flags.append("公式サイトが .jp 以外のドメイン（社名・所在地の一致を目で確認）")
+    return flags
+
+
 # ---------- 文面 ----------
 WEEKDAYS = "月火水木金土日"
 
@@ -287,6 +318,9 @@ def build_queue(store: Store, settings: dict, check: bool = False, budget: Budge
             q["フォーム判定"], q["判定根拠"], q["入力欄"] = a["status"], a["basis"], "・".join(a["fields"])
             if session is None:
                 time.sleep(2)
+        risk = url_risk(row.get("公式サイト", ""), q["フォームURL"]) if q["フォーム判定"] == OK else []
+        if risk:                                   # 兆候があれば自動送信しない（人が確認して手で送る）
+            q["フォーム判定"], q["判定根拠"] = MANUAL, "安全確認：" + "／".join(risk)
         if q["送信状態"] == "未送信":             # 送信済みの文面は書き換えない
             q["文面パターン"] = variant_for(corp)
             q["件名"], q["本文"] = render_form_message(row, settings, q["文面パターン"])

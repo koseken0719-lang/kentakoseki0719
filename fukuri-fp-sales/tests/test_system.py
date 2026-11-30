@@ -399,3 +399,14 @@ def test_sourcing_parse_and_seed(settings, tmp_path):
     wb.save(p)
     c = sourcing.load_seed(p, settings)
     assert [x["name"] for x in c] == ["近い会社", "横浜の会社"] and c[0]["drive"] == 5 and c[1]["drive"] == 80
+
+
+def test_form_url_risk():
+    from sfs import forms
+    ok = forms.url_risk
+    assert ok("https://www.example.co.jp/", "https://example.co.jp/contact/") == []
+    assert ok("https://example.co.jp/", "https://ws.formzu.net/dist/S1/") == []            # 既知のフォームサービス
+    assert any("別ドメイン" in x for x in ok("https://example.co.jp/", "https://examp1e-form.com/contact"))
+    assert any("https" in x for x in ok("https://example.co.jp/", "http://example.co.jp/contact"))
+    assert any("数字のみ" in x for x in ok("https://example.co.jp/", "https://192.0.2.10/form"))
+    assert any(".jp 以外" in x for x in ok("https://example.com/", "https://example.com/contact"))
