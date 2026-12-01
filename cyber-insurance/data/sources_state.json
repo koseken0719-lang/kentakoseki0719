@@ -6,18 +6,18 @@
   "type": "html",
   "size": 19062,
   "cache": ".cache/78403003e763",
-  "checked": "2026-11-26",
+  "checked": "2026-12-01",
   "changed": "2026-11-26"
  },
  "https://www.tokiomarine-nichido.co.jp/hojin/baiseki/cyber/hosho02.html": {
   "id": "tmn",
   "kind": "page",
-  "hash": "66ae8caa3fb4c5235a9d38321129fe9713ef6f19abe9dc5df40bf5c773be191c",
+  "hash": "0b4583d3d7c95b16bb4d5ff337dd7de696d2599e7f7607612b785d7c23c61fbf",
   "type": "html",
   "size": 25027,
   "cache": ".cache/558426793595",
-  "checked": "2026-11-25",
-  "changed": "2026-11-25"
+  "checked": "2026-12-01",
+  "changed": "2026-12-01"
  },
  "https://tcon.tokiomarine-nichido.co.jp/iportal/CatalogDetail.tcon?method=initial_screen&type=c&volumeID=TKN12001&categoryID=890000&catalogID=1645140000&sortKey=CatalogMain70000&sortOrder=ASC&position=4": {
   "id": "tmn",
@@ -26,7 +26,7 @@
   "type": "pdf",
   "size": 3624044,
   "cache": ".cache/a29eef60fd69",
-  "checked": "2026-11-26",
+  "checked": "2026-12-01",
   "changed": "2026-11-26"
  },
  "https://www.ms-ins.com/pdf/business/indemnity/pd-protector.pdf": {
@@ -36,7 +36,7 @@
   "type": "pdf",
   "size": 3101746,
   "cache": ".cache/91695a9088af",
-  "checked": "2026-11-26",
+  "checked": "2026-12-01",
   "changed": "2026-11-25"
  },
  "https://www.ms-ins.com/business/indemnity/pd-protector/": {
@@ -46,7 +46,7 @@
   "type": "html",
   "size": 45399,
   "cache": ".cache/a9b748be2b81",
-  "checked": "2026-11-26",
+  "checked": "2026-12-01",
   "changed": "2026-11-26"
  },
  "https://www.cyber-protector.com/compensation/": {
@@ -56,7 +56,7 @@
   "type": "html",
   "size": 57206,
   "cache": ".cache/8e64d63ba8a2",
-  "checked": "2026-11-26",
+  "checked": "2026-12-01",
   "changed": "2026-11-26"
  },
  "https://www.cyber-protector.com/feature/": {
@@ -66,7 +66,7 @@
   "type": "html",
   "size": 18164,
   "cache": ".cache/bf4faffea3a6",
-  "checked": "2026-11-26",
+  "checked": "2026-12-01",
   "changed": "2026-11-26"
  },
  "https://web-yakkan.ms-ins.com/clause/item/detail/?id=925890000": {
@@ -76,7 +76,7 @@
   "type": "html",
   "size": 6515,
   "cache": ".cache/b9e7085f4ef6",
-  "checked": "2026-11-26",
+  "checked": "2026-12-01",
   "changed": "2026-11-26"
  },
  "https://www.ad-cybersecurity.com/": {
@@ -86,7 +86,7 @@
   "type": "html",
   "size": 10473,
   "cache": ".cache/acb8d5a26257",
-  "checked": "2026-11-26",
+  "checked": "2026-12-01",
   "changed": "2026-11-26"
  },
  "https://www.ad-cybersecurity.com/compensation/": {
@@ -96,7 +96,7 @@
   "type": "html",
   "size": 43884,
   "cache": ".cache/1ce058ca629d",
-  "checked": "2026-11-26",
+  "checked": "2026-12-01",
   "changed": "2026-11-26"
  },
  "https://www.ad-cybersecurity.com/terms/": {
@@ -106,7 +106,7 @@
   "type": "html",
   "size": 13764,
   "cache": ".cache/5106fee9ad54",
-  "checked": "2026-11-26",
+  "checked": "2026-12-01",
   "changed": "2026-11-26"
  },
  "https://www.aig.co.jp/sonpo/business/product/leak": {
@@ -114,9 +114,9 @@
   "kind": "page",
   "hash": "b7cc80648c27ed481d85dd44e0d1fe99858c418a0ca75fc6d95fab35c48707a0",
   "type": "html",
-  "size": 127804,
+  "size": 128329,
   "cache": ".cache/9cead16f8f47",
-  "checked": "2026-11-26",
+  "checked": "2026-12-01",
   "changed": "2026-11-26"
  },
  "https://www.aig.co.jp/content/dam/aig/sonpo/jp/ja/pamphlets/5A1-771.pdf": {
@@ -146,7 +146,7 @@
   "type": "pdf",
   "size": 2641030,
   "cache": ".cache/feb14d6597d1",
-  "checked": "2026-11-26",
+  "checked": "2026-12-01",
   "changed": "2026-11-25"
  },
  "https://www.aig.co.jp/content/dam/aig/sonpo/jp/ja/documents/products/jusetu/leak_20180101_jyu.pdf": {
@@ -156,7 +156,7 @@
   "type": "pdf",
   "size": 409476,
   "cache": ".cache/7666ec6863dd",
-  "checked": "2026-11-26",
+  "checked": "2026-12-01",
   "changed": "2026-11-25"
  },
  "https://www.chubb.com/jp-jp/businesses/cyber-pro.html": {
@@ -166,7 +166,7 @@
   "type": "html",
   "size": 107466,
   "cache": ".cache/483d235240c3",
-  "checked": "2026-11-26",
+  "checked": "2026-12-01",
   "changed": "2026-11-26"
  },
  "https://www.nisshinfire.co.jp/corp/risk04.html": {
@@ -176,7 +176,7 @@
   "type": "html",
   "size": 61332,
   "cache": ".cache/823fde1e99fe",
-  "checked": "2026-11-26",
+  "checked": "2026-12-01",
   "changed": "2026-11-26"
  },
  "https://www.nisshinfire.co.jp/service/pdf/cyber2601.pdf": {
@@ -186,7 +186,7 @@
   "type": "pdf",
   "size": 3325207,
   "cache": ".cache/bc58d96cc9f1",
-  "checked": "2026-11-26",
+  "checked": "2026-12-01",
   "changed": "2026-11-25"
  },
  "https://www.shokokai.or.jp/assets/pdf/support/ss_pamph_20260301.pdf": {
@@ -196,7 +196,7 @@
   "type": "pdf",
   "size": 2300042,
   "cache": ".cache/6e97f03089a9",
-  "checked": "2026-11-26",
+  "checked": "2026-12-01",
   "changed": "2026-11-25"
  },
  "https://www.sonpo.or.jp/sme_insurance/list/": {
@@ -206,7 +206,7 @@
   "type": "html",
   "size": 18905,
   "cache": ".cache/79f968051aff",
-  "checked": "2026-11-26",
+  "checked": "2026-12-01",
   "changed": "2026-11-26"
  },
  "https://www.tokiomarine-nichido.co.jp/hojin/baiseki/cyber/": {
@@ -216,21 +216,22 @@
   "type": "html",
   "size": 44847,
   "cache": ".cache/936f4e8df957",
-  "checked": "2026-11-26",
+  "checked": "2026-12-01",
   "changed": "2026-11-26"
  },
  "https://www.tokiomarine-nichido.co.jp/company/release/": {
   "id": "tmn",
   "kind": "news",
-  "hash": "3b000d03a4a3807e35fbbc277776802a5df431fe580449cd1916f65cd8490169",
+  "hash": "c499a4b1a30979d09bda44ffc28e452310c43afe79b440655124a5996f311d40",
   "type": "html",
-  "size": 36117,
+  "size": 36488,
   "cache": ".cache/6cf3978ee774",
-  "checked": "2026-11-26",
-  "changed": "2026-11-26",
+  "checked": "2026-12-01",
+  "changed": "2026-12-01",
   "lines": [
    "「サプライチェーンサイバーリスク対策強化プログラム」の提供開始 ～経済産業省「サプライチェーン強化に向けたセキュリティ対策評価制度」対応を支援～",
    "出向者による情報漏えいに関するお詫び",
+   "委託先における不正アクセスによる情報漏えいについて",
    "当社業務委託先におけるランサムウェア被害に伴う情報漏えいのおそれについて"
   ]
  },
@@ -241,7 +242,7 @@
   "type": "pdf",
   "size": 8650698,
   "cache": ".cache/3e4063d17a0f",
-  "checked": "2026-11-26",
+  "checked": "2026-12-01",
   "changed": "2026-11-26"
  },
  "https://www.ms-ins.com/news/": {
@@ -251,7 +252,7 @@
   "type": "html",
   "size": 33489,
   "cache": ".cache/3ded4c6144c4",
-  "checked": "2026-11-26",
+  "checked": "2026-12-01",
   "changed": "2026-11-26",
   "lines": [
    "アララ社の不正アクセスに伴う情報漏えいについて",
@@ -267,9 +268,9 @@
   "kind": "news",
   "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   "type": "html",
-  "size": 77272,
+  "size": 78367,
   "cache": ".cache/a16a8d8c90fc",
-  "checked": "2026-11-26",
+  "checked": "2026-12-01",
   "changed": "2026-11-26"
  },
  "https://www.aig.co.jp/sonpo/business/product/cyberedge": {
@@ -277,9 +278,9 @@
   "kind": "page",
   "hash": "b48042fac9b69a4d7f5afc6ac2e266dbe7d84a1ca94d3e966f25cd02327f9f0b",
   "type": "html",
-  "size": 103450,
+  "size": 103975,
   "cache": ".cache/3da0065f4fcf",
-  "checked": "2026-11-26",
+  "checked": "2026-12-01",
   "changed": "2026-11-26"
  },
  "https://www.aig.co.jp/sonpo/company/news": {
@@ -287,9 +288,9 @@
   "kind": "news",
   "hash": "7669196de6c52bbbbc9e23f4b2cd133ee0079ee0549ce36f4c16d3e8f79aa194",
   "type": "html",
-  "size": 88003,
+  "size": 89108,
   "cache": ".cache/a062f1e3082b",
-  "checked": "2026-11-26",
+  "checked": "2026-12-01",
   "changed": "2026-11-26",
   "lines": [
    "サイバーリスク"
@@ -302,7 +303,7 @@
   "type": "html",
   "size": 103087,
   "cache": ".cache/5d56b1324db6",
-  "checked": "2026-11-26",
+  "checked": "2026-12-01",
   "changed": "2026-11-26",
   "lines": [
    "サイバーリスク保険（Cyber Pro v2）"
@@ -311,15 +312,16 @@
  "https://www.nisshinfire.co.jp/news_release/": {
   "id": "nisshin",
   "kind": "news",
-  "hash": "c9fa6c0e22299a9d21945880e4c39cbe207a1beb5e90767d0980832bcbc0581c",
+  "hash": "f3aa1cfce322523081e8ac01d30e7c62c5b83f0a0fccc16ad78dd464eb7ab1b3",
   "type": "html",
-  "size": 120492,
+  "size": 121027,
   "cache": ".cache/0c23f59874f6",
-  "checked": "2026-11-26",
-  "changed": "2026-11-26",
+  "checked": "2026-12-01",
+  "changed": "2026-12-01",
   "lines": [
    "弊社代理店へのデータ誤送信によるお客さま情報漏えいに関するお詫び",
    "当社代理店向けシステムにおけるお客さま情報開示範囲設定誤りによる情報漏えいに関するお詫び",
+   "当社提携先の管理運営するシステムに対する不正アクセスによる情報漏えいのおそれについて",
    "当社業務委託先におけるランサムウェア被害に伴う情報漏えいについて",
    "当社業務委託先におけるランサムウェア被害に伴う情報漏えい等の可能性について",
    "東京海上日動社による保険代理店向けシステムの設定誤りを原因とする情報漏洩の可能性について"
@@ -332,7 +334,7 @@
   "type": "html",
   "size": 36805,
   "cache": ".cache/298dba457121",
-  "checked": "2026-11-26",
+  "checked": "2026-12-01",
   "changed": "2026-11-26"
  },
  "https://www.kyoeikasai.co.jp/pdf/corp/liability/roei.pdf": {
@@ -342,7 +344,7 @@
   "type": "pdf",
   "size": 6288497,
   "cache": ".cache/3eefbd009ed5",
-  "checked": "2026-11-26",
+  "checked": "2026-12-01",
   "changed": "2026-11-26"
  },
  "https://www.kyoeikasai.co.jp/about/news/": {
@@ -352,7 +354,7 @@
   "type": "html",
   "size": 53892,
   "cache": ".cache/9cfd8184da7b",
-  "checked": "2026-11-26",
+  "checked": "2026-12-01",
   "changed": "2026-11-26"
  },
  "https://www.sonpo.or.jp/news/release/": {
@@ -360,9 +362,9 @@
   "kind": "news",
   "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   "type": "html",
-  "size": 30004,
+  "size": 29950,
   "cache": ".cache/ed96c7d3d76f",
-  "checked": "2026-11-26",
+  "checked": "2026-12-01",
   "changed": "2026-11-26"
  }
 }
