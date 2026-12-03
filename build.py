@@ -12,7 +12,7 @@ ROOT = Path(__file__).parent
 
 # ---- 設定 -------------------------------------------------------------
 LINE_URL = "https://line.me/R/ti/p/@222hitql"   # 公式LINEのトークを開くURL
-BOOKING_URL = "https://calendar.app.google/Sa8VtV6DyoSApsvQA"                                # 予約ページ（Googleカレンダー予約スケジュール等）のURL。決まったら入れる
+BOOKING_URL = "https://timerex.net/s/koseken0719/89512270"   # 予約ページ（TimeRex）
 AGENCY = "ファイナンシャルアライアンス株式会社"
 SITE_NAME = "ライフプランと保険のご相談"
 # -----------------------------------------------------------------------
